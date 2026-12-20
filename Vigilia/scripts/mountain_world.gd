@@ -140,8 +140,9 @@ func _setup_materials():
 	fn.frequency = 0.022
 	fn.fractal_octaves = 5
 	fn.fractal_gain = 0.55
-	noise_tex.width = 512
-	noise_tex.height = 512
+	var n_sz := 256 if OS.has_feature("web") else 512
+	noise_tex.width = n_sz
+	noise_tex.height = n_sz
 	noise_tex.seamless = true
 	noise_tex.noise = fn
 

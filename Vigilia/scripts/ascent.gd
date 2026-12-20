@@ -79,12 +79,15 @@ func _ready():
 		hero.hide()
 		add_child(preload("res://scripts/title.gd").new())
 	else:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if not OS.has_feature("web"):
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(e):
 	if menu_open:return
 	if transitioning:
 		return
+	if e is InputEventMouseButton and e.pressed and not paused and OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if e is InputEventMouseMotion and not paused:
 		yaw -= Opt.sensitivity*e.relative.x * 0.0036
 		pitch = clampf(pitch + Opt.sensitivity*e.relative.y * 0.0028, -0.22, 0.72)

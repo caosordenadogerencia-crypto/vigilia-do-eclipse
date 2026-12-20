@@ -18,7 +18,7 @@ static func graphics(vp:Viewport):
 	if vp is Window:
 		native=Vector2(vp.size)
 	var factor:=minf(1.,minf(dims.x/maxf(1.,native.x),dims.y/maxf(1.,native.y)))
-	if quality==2:factor=minf(factor,1280./maxf(1.,native.x))
+	if quality==2:factor=minf(factor,minf(1280./maxf(1.,native.x),720./maxf(1.,native.y)))
 	var fsr:=scaler!=0 and not compatible() and quality<2
 	if fsr:vp.use_taa=false
 	vp.scaling_3d_mode=Viewport.SCALING_3D_MODE_FSR2 if fsr else Viewport.SCALING_3D_MODE_BILINEAR

@@ -25,8 +25,9 @@ func build(stage):
 	noise.frequency=.017
 	noise.fractal_octaves=6
 	noise.fractal_gain=.58
-	field.width=768
-	field.height=768
+	var nsz := 256 if OS.has_feature("web") else 768
+	field.width=nsz
+	field.height=nsz
 	field.seamless=true
 	field.noise=noise
 	var fracture:=FastNoiseLite.new()
@@ -37,8 +38,8 @@ func build(stage):
 	fracture.domain_warp_enabled=true
 	fracture.domain_warp_amplitude=3.4
 	fracture.domain_warp_frequency=.12
-	cracks.width=768
-	cracks.height=768
+	cracks.width=nsz
+	cracks.height=nsz
 	cracks.seamless=true
 	cracks.noise=fracture
 	mask.fill(Color.BLACK)
@@ -50,8 +51,9 @@ func build(stage):
 	stone.set_shader_parameter("pulse",Vector3(0,0,1))
 	floor_mesh.mesh=PlaneMesh.new()
 	floor_mesh.mesh.size=Vector2.ONE*20
-	floor_mesh.mesh.subdivide_width=144
-	floor_mesh.mesh.subdivide_depth=144
+	var sub := 64 if OS.has_feature("web") else 144
+	floor_mesh.mesh.subdivide_width=sub
+	floor_mesh.mesh.subdivide_depth=sub
 	floor_mesh.material_override=stone
 	add_child(floor_mesh)
 	for i in 6:

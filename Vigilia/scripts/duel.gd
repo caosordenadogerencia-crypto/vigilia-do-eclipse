@@ -30,6 +30,8 @@ func close_game():
 func _unhandled_input(e):
 	if e is InputEventKey and e.pressed and e.keycode==KEY_F10 and paused:
 		close_game()
+	if e is InputEventMouseButton and e.pressed and not paused and finished == 0 and OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if e is InputEventMouseMotion and not paused and finished == 0:
 		if not hero.locked: yaw -= Opt.sensitivity*e.relative.x*.004
 		pitch = clampf(pitch+Opt.sensitivity*e.relative.y*.003,-.06,.92)
@@ -76,7 +78,8 @@ func _ready():
 	get_tree().auto_accept_quit=false
 	add_child(camera)
 	camera.fov = 51
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if not OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	for actor in [hero,enemy]:
 		add_child(actor)
 		actor.setup(actor == enemy,simple_models)
