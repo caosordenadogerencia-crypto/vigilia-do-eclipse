@@ -1,0 +1,2 @@
+Coloque aqui os arquivos de animacao (.glb, .fbx ou .res AnimationLibrary) do Igris.
+Veja GUIA-ANIMACOES-REAIS.md na raiz do projeto.

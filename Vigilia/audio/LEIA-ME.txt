@@ -1,0 +1,13 @@
+Vigília do Eclipse • Áudio do templo
+
+77 arquivos Ogg Vorbis a 44,1 kHz. 75 usados no duelo, incluindo o vento estéreo. A subida compartilha os passos de Cha e acrescenta o ambiente do cume e o chamado da carpa.
+
+Amostras de base CC0 de Kenney
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/rpg-audio
+Cópia de distribuição consultada em https://github.com/Mcamento8/open-game-sfx-index
+Licença https://creativecommons.org/publicdomain/zero/1.0/
+
+Passos em concreto, tecido, cinto, faca, madeira, vidro, metal, sino, pancadas e mineração. As camadas foram recortadas, afinadas, sobrepostas e combinadas com síntese de ressonância, vento, passagem de ar, graves e reverberação. Não há áudio de vídeos ou de outros jogos.
+
+Para mudar os níveis, edite LEVEL em scripts/sound_stage.gd. Para adicionar variações, coloque arquivos .ogg em audio/<categoria> e aguarde a reimportação da Godot. O banco evita repetir imediatamente a mesma tomada. Os dois ambientes usam o arquivo estéreo take_01.ogg e tocam em loop. O teste sound_test.gd verifica a contagem desta entrega. Atualize-a se incluir novas amostras.
